@@ -16,6 +16,25 @@
     <p><strong>Items:</strong> {{ order.items }}</p>
     <p><strong>Pickup Time:</strong> {{ order.pickup_time }}</p>
     <p><strong>Status:</strong> {{ order.status }}</p>
+
+    {% if order.status == "received" %}
+    <form method="POST" action="{{ url_for('update_order_status', order_id=order.id) }}">
+        <input type="hidden" name="status" value="preparing">
+        <button type="submit">Start Preparing</button>
+    </form>
+
+    {% elif order.status == "preparing" %}
+    <form method="POST" action="{{ url_for('update_order_status', order_id=order.id) }}">
+        <input type="hidden" name="status" value="ready">
+        <button type="submit">Mark Ready</button>
+    </form>
+
+    {% elif order.status == "ready" %}
+    <form method="POST" action="{{ url_for('update_order_status', order_id=order.id) }}">
+       <input type="hidden" name="status" value="picked up">
+        <button type="submit">Mark Picked Up</button>
+    </form>
+    {% endif %}
 </article>
 {% else %}
 <p>No orders are currently available.</p>

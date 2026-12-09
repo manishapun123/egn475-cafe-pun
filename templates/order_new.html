@@ -9,7 +9,13 @@
 
 <p>Choose your favorites and prepare your pickup order.</p>
 
-<form>
+{% if errors %}
+    {% for error in errors %}
+        <article>{{ error }}</article>
+    {% endfor %}
+{% endif %}
+
+<form method="POST">
     <label for="customer_name">Your Name</label>
     <input type="text" id="customer_name" name="customer_name" placeholder="Enter your name">
 
@@ -23,14 +29,12 @@
     </select>
 
     <label for="quantity">Quantity</label>
-    <input type="number" id="quantity" name="quantity" min="1" value="1">
+    <input type="number" id="quantity" name="quantity" min="1" value="1" required>
 
     <label for="pickup_time">Pickup Time</label>
     <input type="time" id="pickup_time" name="pickup_time">
 
-    <button type="button">Review Order</button>
+    <button type="submit">Review Order</button>
 </form>
-
-<p><small>This is a demonstration form. Saving orders will be added in Week 4.</small></p>
 
 {% endblock %}

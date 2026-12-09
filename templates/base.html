@@ -25,9 +25,14 @@
     </nav>
 
     <main class="container">
-        {% block content %}
-        {% endblock %}
-    </main>
 
+    {% for message in get_flashed_messages() %}
+        <article>{{ message }}</article>
+    {% endfor %}
+
+    {% block content %}
+    {% endblock %}
+
+</main>
 </body>
 </html>
