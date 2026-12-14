@@ -10,11 +10,13 @@
 <p>Choose your favorites and prepare your pickup order.</p>
 
 {% if errors %}
-    {% for error in errors %}
-        <article>{{ error }}</article>
-    {% endfor %}
+    <article style="border: 2px solid #b42318; background-color: #fff0f0;">
+        <strong>Please correct the following errors:</strong>
+        {% for error in errors %}
+            <p>{{ error }}</p>
+        {% endfor %}
+    </article>
 {% endif %}
-
 <div class="order-form">
 <form method="POST">
     
@@ -36,7 +38,8 @@
     <label for="pickup_time">Pickup Time</label>
     <input type="time" id="pickup_time" name="pickup_time">
 
-    <button type="submit">Review Order</button>
+        <button type="submit">Review Order</button>
+</form>
 </div>
 
 {% endblock %}
