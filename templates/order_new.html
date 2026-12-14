@@ -15,7 +15,9 @@
     {% endfor %}
 {% endif %}
 
+<div class="order-form">
 <form method="POST">
+    
     <label for="customer_name">Your Name</label>
     <input type="text" id="customer_name" name="customer_name" placeholder="Enter your name">
 
@@ -35,6 +37,6 @@
     <input type="time" id="pickup_time" name="pickup_time">
 
     <button type="submit">Review Order</button>
-</form>
+</div>
 
 {% endblock %}
